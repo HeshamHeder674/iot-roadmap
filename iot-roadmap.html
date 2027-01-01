@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رود ماب IoT</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c1d30;--board:#133150;--edge:#2b5279;--hole:#0c1d30;--ink:#f2f6f8;--soft:#b3c6d6;--dim:#55779a;--cu:#f0b36b;--cu-ink:#2b1700;--warn:#ffd2a1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 16px 72px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.35;margin:0}
+h2{font-size:1.35rem;line-height:1.4;margin:0}
+p{margin:0}a{color:var(--cu)}
+.soft{color:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--edge);margin:18px -16px 22px;padding:10px 16px;display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+#go{background:var(--cu);color:var(--cu-ink);border:0;border-radius:8px;padding:9px 16px;font-weight:700;text-align:right}
+.jump{display:flex;gap:6px;flex:1 1 320px}
+.jump a{flex:1;min-width:0;color:var(--ink);text-decoration:none;text-align:center;font-size:.85rem;line-height:1.5}
+.jump i{display:block;height:8px;border-radius:4px;background:var(--board);border:1px solid var(--dim);overflow:hidden;margin-bottom:2px}
+.jump b{display:block;height:100%;background:var(--cu);width:0}
+.board{background:var(--board);border:1px solid var(--edge);border-radius:14px;padding:20px}
+.warn{color:var(--warn);margin-bottom:22px}
+.warn strong{color:#fff}
+.buy{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px 22px;margin-top:10px}
+.buy label{display:flex;gap:10px;padding:5px 0;cursor:pointer}
+input{width:19px;height:19px;flex:none;margin-top:5px;accent-color:var(--cu)}
+input:checked+span{color:var(--soft);text-decoration:line-through}
+.link{width:10px;height:34px;margin:0 46px 0 auto;background:var(--dim)}
+.link.on{background:var(--cu)}
+.phase{scroll-margin-top:110px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 20px;flex-wrap:wrap;margin-bottom:18px}
+.head .n{font-weight:600}
+.grid{position:relative;display:grid;row-gap:26px;padding:0 20px}
+.grid svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.grid path{fill:none;stroke:var(--dim);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.grid path.on{stroke:var(--cu)}
+.st{position:relative;background:none;border:0;padding:0 6px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.pad{position:relative;width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--hole);border:5px solid var(--dim);font-weight:700;font-size:1.1rem;transition:transform .15s}
+.st:hover .pad{transform:scale(1.08)}
+.proj .pad{border-radius:10px;width:62px;height:54px}
+.done .pad{background:var(--cu);border-color:var(--cu);color:var(--cu-ink)}
+.now .pad{border-color:#fff;background:var(--bg);box-shadow:0 0 0 6px rgba(240,179,107,.55)}
+.name{line-height:1.5;font-weight:600;max-width:190px}
+.done .name{color:var(--soft)}
+.tag{display:block;font-size:.82rem;font-weight:400;color:var(--cu)}
+.here{display:inline-block;background:#fff;color:#0c1d30;border-radius:5px;padding:0 8px;font-size:.82rem;font-weight:700}
+.foot{margin-top:20px;padding-top:12px;border-top:1px solid var(--edge)}
+dialog{border:1px solid var(--edge);border-radius:16px;background:var(--board);color:var(--ink);width:min(520px,calc(100% - 24px));max-height:88vh;overflow:auto;padding:22px}
+dialog::backdrop{background:rgba(4,12,22,.72)}
+.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.x{background:none;border:1px solid var(--dim);border-radius:8px;padding:4px 12px;flex:none}
+dialog h2{margin:4px 0 14px}
+dialog h3{font-size:1rem;margin:18px 0 6px}
+.vid{display:flex;justify-content:space-between;gap:12px;background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:11px 14px;margin-bottom:8px;text-decoration:none;color:var(--ink)}
+.vid:hover{border-color:var(--cu)}.vid span:last-child{color:var(--soft);flex:none}
+.hv{border:1px solid var(--cu);color:var(--warn);border-radius:10px;padding:10px 14px;margin-top:14px}
+.act{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.act button{border-radius:8px;padding:10px 18px;border:1px solid var(--dim);background:none}
+.act #tick{background:var(--cu);color:var(--cu-ink);border-color:var(--cu);font-weight:700;flex:1}
+.act #tick.un{background:none;color:var(--ink)}
+.end{margin-top:34px}.end ul{margin:8px 0;padding-right:20px}
+@media(max-width:620px){
+ .board{padding:18px 14px}.grid{padding:0;row-gap:20px}
+ .st{flex-direction:row;text-align:right;gap:14px;padding:0}.pad,.proj .pad{width:54px}.name{max-width:none}
+ .link{margin-right:36px}#go{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pad{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>رود ماب IoT: من الويب للسمارت سويتش</h1>
+<p class="soft">حوالي 8 لـ 12 شهر، على أساس 6 لـ 8 ساعات مذاكرة في الأسبوع. المدد تقديرية. دوس على أي محطة تشوف فيديوهاتها.</p>
+<div class="bar">
+  <button id="go" type="button"></button>
+  <nav class="jump" aria-label="المراحل"></nav>
+  <span id="count" class="soft" aria-live="polite"></span>
+</div>
+<p class="warn"><strong>كهربا البيت 220 فولت ممكن تموّت.</strong> جرّب الريلاي على 5 فولت أو بطارية بس، وأي شغل على 220 يكون مع مهندس أو فني كهربا.</p>
+<section class="board"><div class="head" style="margin:0"><h2>قبل ما تتحرك: المشتريات</h2><span class="n soft" id="bn"></span></div><div class="buy"></div></section>
+<div id="map"></div>
+<section class="end"><h2>لما توصل</h2>
+<ul><li>وظيفة IoT Developer أو Embedded جونيور.</li><li>تركيب وبرمجة سمارت هوم كفريلانسر.</li><li>تطوير منتج سمارت سويتش خاص بيك. البيع محتاج اختبارات أمان واعتمادات.</li></ul>
+<p>ارفع كل مشروع على GitHub بفيديو قصير، لأن ده هيبقى البورتفوليو بتاعك.</p></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div class="dtop"><p class="soft" id="dp"></p><button class="x" type="button" id="close">قفل</button></div>
+<h2 id="dt"></h2><h3>خلصت لما</h3><p id="dd"></p><div id="dh"></div><h3>الفيديوهات</h3><div id="dv"></div>
+<div class="act"><button type="button" id="tick"></button><button type="button" id="nx">الخطوة اللي بعدها</button></div></dialog>
+<script>
+const P=[{"t": "الأساسيات", "tm": "شهر لشهرين", "src": "<a href=\"https://randomnerdtutorials.com/\">Random Nerd Tutorials</a>", "s": [{"id": "volt", "old": 10, "t": "الفولت والتيار والمقاومة", "p": false, "d": "تعرف ليه الـ LED محتاجة مقاومة", "hv": false, "v": [["قانون أوم: عملي ونظري", "عربي", "https://www.youtube.com/watch?v=2bKJKNC2mCQ"]]}, {"id": "meter", "old": null, "t": "القياس بالملتيميتر", "p": false, "d": "تقيس فولت بطارية ومقاومة، وتعرف السلك مقطوع ولا لأ. على بطارية و5 فولت بس", "hv": false, "v": [["الملتيميتر للمبتدئين", "عربي", "https://www.youtube.com/watch?v=k0tz5CFTsYA"]]}, {"id": "cpp", "old": 9, "t": "أساسيات C++", "p": false, "d": "فاهم المتغيرات والشروط واللوبس والفانكشنز. مش لازم تخلّص الكورس كله", "hv": false, "v": [["كورس Elzero، أول درس", "عربي", "https://www.youtube.com/watch?v=XDuWyYxksXU"]]}, {"id": "esp", "old": null, "t": "تعرف إيه هو الـ ESP32", "p": false, "d": "تعرف إمكانياته والفرق بينه وبين ESP8266", "hv": false, "v": [["محمد يوسف، الفيديو الأول", "عربي", "https://www.youtube.com/watch?v=4GE3lr_mngc"]]}, {"id": "ide", "old": null, "t": "تسطيب الدرايفر و Arduino IDE", "p": false, "d": "البوردة ظاهرة عندك وبترفع عليها كود", "hv": false, "v": [["محمد يوسف، الفيديو الرابع", "عربي", "https://www.youtube.com/watch?v=lUWAxIhWs10"], ["قناة محمد يوسف، كمّل منها باقي السلسلة", "عربي", "https://www.youtube.com/channel/UC2IfjrXxMw_Q3nVhd2i3x7A"]]}, {"id": "led", "old": null, "t": "تنوّر وتطفي LED", "p": false, "d": "اللمبة بتنوّر وتطفي من الكود", "hv": false, "v": [["ESP32 GPIO للمبتدئين", "إنجليزي", "https://www.youtube.com/watch?v=V89P8CNjiQ0"]]}, {"id": "btn", "old": null, "t": "زرار يتحكم في الـ LED", "p": false, "d": "تدوس الزرار فاللمبة تتغير", "hv": false, "v": [["قراءة زرار والتحكم في LED", "إنجليزي", "https://www.youtube.com/watch?v=5FbvQyRBkBM"]]}, {"id": "clean", "old": null, "t": "كود زرار مظبوط: debounce و millis", "p": false, "d": "الدوسة بتتحسب مرة واحدة، والبوردة ما بتقفش وهي مستنية", "hv": false, "v": [["millis بدل delay", "عربي", "https://www.youtube.com/watch?v=4wo1nteLwe4"], ["شرح debounce بالرسم", "إنجليزي", "https://www.youtube.com/watch?v=DfKAwrBievM"]]}, {"id": "dht", "old": null, "t": "حساس الحرارة DHT11", "p": false, "d": "القراءة بتظهر في Serial Monitor", "hv": false, "v": [["شرح الحساس مع أردوينو", "عربي", "https://www.youtube.com/watch?v=EXK7HiKonJ8"], ["توصيله بالـ ESP32", "إنجليزي", "https://www.youtube.com/watch?v=YJXICV1_Kw0"]]}, {"id": "relay", "old": null, "t": "الريلاي على 5 فولت", "p": false, "d": "الريلاي بيشغّل لمبة 5 فولت أو موتور بطارية", "hv": false, "v": [["الريلاي نظري وعملي", "عربي", "https://www.youtube.com/watch?v=nw831-YGFIM"], ["الريلاي مع ESP32", "إنجليزي", "https://www.youtube.com/watch?v=qpcKLc87n-g"]]}, {"id": "p1", "old": 11, "t": "لمبة وزرار وحساس وريلاي مع بعض", "p": true, "d": "زرار بيشغّل الريلاي، والحرارة بتتقري في نفس الوقت", "hv": false, "v": []}]}, {"t": "الاتصال", "tm": "شهر لشهر ونص", "src": "<a href=\"https://www.hivemq.com/mqtt-essentials/\">MQTT Essentials من HiveMQ</a>", "s": [{"id": "wifi", "old": null, "t": "توصيل الـ ESP32 بالواي فاي", "p": false, "d": "بيتصل، ولو فصل يرجع لوحده", "hv": false, "v": [["الاتصال وإعادة الاتصال", "إنجليزي", "https://www.youtube.com/watch?v=wnND-aztxqE"]]}, {"id": "web", "old": 12, "t": "صفحة ويب على الـ ESP32", "p": false, "d": "تدوس زرار من الموبايل فاللمبة تنوّر", "hv": false, "v": [["صفحة ويب بزرار واحد", "عربي", "https://www.youtube.com/watch?v=4ivblLDhfqo"], ["سيرفر ويب على ESP32", "إنجليزي", "https://www.youtube.com/watch?v=FNw2Wsb_S_Y"]]}, {"id": "dhtweb", "old": null, "t": "الحرارة على الموبايل", "p": false, "d": "تشوف حرارة الأوضة من المتصفح", "hv": false, "v": [["ESP32 DHT Server", "عربي", "https://www.youtube.com/watch?v=zS8YFB1QmBA"]]}, {"id": "mqtt", "old": 13, "t": "فكرة MQTT", "p": false, "d": "تعرف يعني إيه broker و topic و publish و subscribe", "hv": false, "v": [["مقدمة MQTT للمبتدئين", "إنجليزي", "https://www.youtube.com/watch?v=2aHV2Fn0I60"]]}, {"id": "mqttesp", "old": null, "t": "MQTT على الـ ESP32", "p": false, "d": "البوردة بتبعت وتستقبل رسايل", "hv": false, "v": [["دليل ESP32 و MQTT للمبتدئين", "إنجليزي", "https://www.youtube.com/watch?v=OAoM5IV393o"]]}, {"id": "nvs", "old": null, "t": "السويتش يفتكر حالته", "p": false, "d": "تفصل الكهربا وترجّعها، فيرجع لنفس الوضع اللي كان عليه", "hv": false, "v": [["حفظ البيانات بمكتبة Preferences", "إنجليزي", "https://www.youtube.com/watch?v=zBnytrBwdCk"]]}, {"id": "p2", "old": 14, "t": "سويتش من الموبايل ومن الزرار", "p": true, "d": "الحالة واحدة في الاتنين مهما غيّرت من أي ناحية", "hv": false, "v": [["ESP32 وريلاي عن طريق MQTT", "إنجليزي", "https://www.youtube.com/watch?v=U9eNll_VtR0"]]}]}, {"t": "الباك اند والداشبورد", "tm": "شهر لشهر ونص", "src": "<a href=\"https://github.com/mqttjs/MQTT.js\">MQTT.js</a> و<a href=\"https://mosquitto.org/documentation/\">Mosquitto</a>", "s": [{"id": "node", "old": null, "t": "Node.js مع MQTT", "p": false, "d": "سيرفر Node بيستقبل قراءات البوردة", "hv": false, "v": [["شرح MQTT.js مع Node والمتصفح", "إنجليزي", "https://www.youtube.com/watch?v=UaBE1iCAj_I"]]}, {"id": "db", "old": null, "t": "حفظ القراءات في قاعدة بيانات", "p": false, "d": "القراءات بتتخزن بوقتها وتقدر ترجع لها", "hv": false, "v": [["داشبورد بـ Node.js و MQTT و InfluxDB", "إنجليزي", "https://www.youtube.com/watch?v=yoCZ2wMYNkE"]]}, {"id": "ws", "old": null, "t": "WebSockets", "p": false, "d": "الصفحة بتتحدث لحظياً من غير ريفريش", "hv": false, "v": [["WebSocket في 100 ثانية", "عربي", "https://www.youtube.com/watch?v=qMTCN-eb2Xs"], ["Node.js مع Socket.io", "عربي", "https://www.youtube.com/watch?v=XrCUM6vInH4"]]}, {"id": "sec", "old": null, "t": "تأمين الأجهزة", "p": false, "d": "مفيش جهاز بيدخل من غير باسورد، والاتصال مشفّر بـ TLS", "hv": false, "v": [["يوزر وباسورد على Mosquitto", "إنجليزي", "https://www.youtube.com/watch?v=IenXQvOcj54"], ["ESP32 و Node.js مع TLS", "إنجليزي", "https://www.youtube.com/watch?v=xps2QMmpiDk"]]}, {"id": "p3", "old": 17, "t": "داشبورد لكذا جهاز", "p": true, "d": "تتحكم في كذا جهاز وتشوف القراءات لحظياً", "hv": false, "v": [["داشبورد MQTT من تصميمك", "إنجليزي", "https://www.youtube.com/watch?v=AQarPPTlnHc"], ["داشبورد ESP32 لحظي بـ WebSockets", "إنجليزي", "https://www.youtube.com/watch?v=n1FsyFkIPac"]]}, {"id": "deploy", "old": null, "t": "السيرفر أونلاين", "p": false, "d": "تتحكم في الجهاز من بره البيت. ما تفتحش السيرفر على النت قبل ما تخلّص خطوة التأمين", "hv": false, "v": [["رفع Node.js على VPS", "عربي", "https://www.youtube.com/watch?v=vqaR2TZu_j8"], ["Mosquitto على Docker بباسورد", "إنجليزي", "https://www.youtube.com/watch?v=pCSLEIVDOa8"]]}]}, {"t": "فيرموير احترافي", "tm": "شهرين لـ 3 شهور", "src": "<a href=\"https://docs.espressif.com/\">دوكيومنتيشن Espressif</a>", "s": [{"id": "bus", "old": null, "t": "بروتوكولات I2C و SPI و UART (مش مستعجلة)", "p": false, "d": "تعرف تختار الأنسب لشاشة أو حساس", "hv": false, "v": [["مقارنة للمبتدئين", "إنجليزي", "https://www.youtube.com/watch?v=q0V3tuf7Az4"]]}, {"id": "idf", "old": null, "t": "ESP-IDF", "p": false, "d": "تبني وترفع مشروع من غير Arduino IDE", "hv": false, "v": [["البداية مع ESP-IDF", "إنجليزي", "https://www.youtube.com/watch?v=SyJo7WgcUrw"]]}, {"id": "rtos", "old": null, "t": "FreeRTOS", "p": false, "d": "كذا مهمة شغالين مع بعض من غير ما يعطّلوا بعض", "hv": false, "v": [["أساسيات FreeRTOS على ESP32", "إنجليزي", "https://www.youtube.com/watch?v=KeW7ThhHegc"]]}, {"id": "prov", "old": 20, "t": "إدخال بيانات الواي فاي من الموبايل", "p": false, "d": "مفيش اسم شبكة ولا باسورد مكتوبين في الكود", "hv": false, "v": [["شرح WiFi Provisioning", "إنجليزي", "https://www.youtube.com/watch?v=BAPpjWvPnc8"], ["WiFiManager من الموبايل", "إنجليزي", "https://www.youtube.com/watch?v=5HjYeiXsTLg"]]}, {"id": "ota", "old": 19, "t": "التحديث عن بعد OTA", "p": false, "d": "تحدّث البوردة من غير كابل", "hv": false, "v": [["OTA بـ ESP-IDF", "إنجليزي", "https://www.youtube.com/watch?v=DSh_XikGhZw"]]}, {"id": "p4", "old": 21, "t": "سويتش يحدّث نفسه ويرجع يتصل لوحده", "p": true, "d": "تفصل الراوتر وترجّعه، فالسويتش يرجع يشتغل لوحده", "hv": false, "v": [["إعادة الاتصال بالطريقة الصح", "إنجليزي", "https://www.youtube.com/watch?v=Ie_zWN5bujE"]]}]}, {"t": "منتج سمارت سويتش", "tm": "3 لـ 4 شهور", "src": "<a href=\"https://docs.kicad.org/\">KiCad</a> و<a href=\"https://www.home-assistant.io/docs/\">Home Assistant</a>", "s": [{"id": "ha", "old": null, "t": "Home Assistant", "p": false, "d": "السويتش بتاعك ظاهر وشغال جواه", "hv": false, "v": [["اللي لازم تعرفه عن هوم اسيستنت", "عربي", "https://www.youtube.com/watch?v=AmNeyRNvg5I"], ["تشغيله على ويندوز", "عربي", "https://www.youtube.com/watch?v=Ktv9Vm140WM"]]}, {"id": "matter", "old": null, "t": "Matter", "p": false, "d": "تضيف جهازك في تطبيق سمارت هوم جاهز", "hv": false, "v": [["ESP32 مع Matter بالأردوينو", "إنجليزي", "https://www.youtube.com/watch?v=R8efTXNip0o"]]}, {"id": "safe", "old": 24, "t": "الأمان الكهربائي", "p": false, "d": "تعرف مخاطر الكهربا وإزاي تحمي نفسك، قبل أي تصميم فيه 220 فولت. الفيديو للفهم، مش بديل عن مهندس أو فني كهربا", "hv": true, "v": [["مخاطر الكهربا والصدمة الكهربائية", "عربي", "https://www.youtube.com/watch?v=L4NDZRkXiV0"]]}, {"id": "psu", "old": null, "t": "تغذية السويتش من 220 لـ 5 فولت", "p": false, "d": "تعرف ليه محتاج موديول معزول أصلي وفيوز وحماية. اتفرج وافهم، والتوصيل مع مهندس أو فني كهربا بس", "hv": true, "v": [["مواصفات HLK-PM01", "إنجليزي", "https://www.youtube.com/watch?v=L8KbFNJnB8Q"], ["هل موديولات التغذية الرخيصة آمنة؟", "إنجليزي", "https://www.youtube.com/watch?v=xodLuR6C8N4"]]}, {"id": "load", "old": null, "t": "اختيار الريلاي والعلبة", "p": false, "d": "تعرف تختار ريلاي يستحمل الحمل وتيار البداية، وعلبة عازلة والحرارة جواها محسوبة", "hv": true, "v": [["الأحمال الحثية والمقاومة", "إنجليزي", "https://www.youtube.com/watch?v=7DcCwGuP-eI"], ["تيار البداية", "إنجليزي", "https://www.youtube.com/watch?v=UG5RnPhD23s"]]}, {"id": "neutral", "old": null, "t": "بيوت من غير نيوترال عند المفتاح", "p": false, "d": "تعرف الفرق بين النوعين، وتقرر منتجك هيدعم إيه", "hv": true, "v": [["بنيوترال ومن غير نيوترال", "إنجليزي", "https://www.youtube.com/watch?v=1wkC-JZ-0-4"]]}, {"id": "solder", "old": null, "t": "اللحام", "p": false, "d": "تلحم قطع على بوردة تجارب وتتأكد منها بالملتيميتر. اشتغل في مكان فيه تهوية", "hv": false, "v": [["فك ولحام القصدير للمبتدئين", "عربي", "https://www.youtube.com/watch?v=kvOhFiFd4YI"]]}, {"id": "kicad", "old": 22, "t": "تصميم البوردات بـ KiCad", "p": false, "d": "ترسم دايرة بسيطة وتطلّع ملفات التصنيع", "hv": false, "v": [["KiCad من الألف للياء للمبتدئين", "إنجليزي", "https://www.youtube.com/watch?v=7vs7-pJzWf8"], ["بوردة ESP32 بـ KiCad", "إنجليزي", "https://www.youtube.com/watch?v=jiJGbWOSdMo"]]}, {"id": "iso", "old": null, "t": "عزل الـ 220 عن دايرة الـ ESP32", "p": false, "d": "تعرف يعني إيه creepage و clearance، ومهندس يراجع التصميم", "hv": true, "v": [["فتحات العزل في KiCad", "إنجليزي", "https://www.youtube.com/watch?v=BAJZpNDjiIA"]]}, {"id": "boot", "old": null, "t": "حماية الفيرموير (قبل البيع)", "p": false, "d": "تفهم Secure Boot و Flash Encryption. جرّبهم على بوردة احتياطي، لأن تفعيلهم ممكن يقفل البوردة ومايرجعش", "hv": false, "v": [["Secure Boot من Espressif DevCon", "إنجليزي", "https://www.youtube.com/watch?v=a8u-iJT_z0U"], ["Flash Encryption", "إنجليزي", "https://www.youtube.com/watch?v=VcUA0K6GPwM"]]}, {"id": "p5", "old": 25, "t": "سويتش كامل ببوردة من تصميمك", "p": true, "d": "النموذج شغال على 5 فولت الأول، وبعدها تجربة الـ 220 مع مهندس أو فني كهربا بس", "hv": true, "v": [["بوردة ريلاي مع ESP32 S3 بـ KiCad", "إنجليزي", "https://www.youtube.com/watch?v=c_rfmDy_TVo"]]}]}],B=[{"id": "buy0", "t": "بوردة ESP32 DevKit V1", "old": 0}, {"id": "buy1", "t": "كابل USB بيشيل داتا، مش شحن بس", "old": 1}, {"id": "buy2", "t": "بريدبورد", "old": 2}, {"id": "buy3", "t": "أسلاك جامبر: ذكر في ذكر، وذكر في أنثى", "old": 3}, {"id": "buy4", "t": "كام LED ومقاومات 220 أوم", "old": 4}, {"id": "buy5", "t": "حساس حرارة ورطوبة DHT11", "old": 5}, {"id": "buy6", "t": "موديول ريلاي 5 فولت بقناتين، إشارته شغالة مع 3.3 فولت", "old": 6}, {"id": "buy7", "t": "زرار ضغط أو اتنين", "old": 7}, {"id": "buy8", "t": "لمبة 5 فولت أو موتور صغير ببطارية", "old": 8}, {"id": "buy-meter", "t": "ملتيميتر رقمي، من أول أسبوع", "old": null}, {"id": "buy-solder", "t": "كاوية لحام وقصدير وبوردة تجارب، للمرحلة 5 مش دلوقتي", "old": null}];
+const $=s=>document.querySelector(s),KEY='iot-roadmap-v2',all=[];
+P.forEach((p,k)=>p.s.forEach(s=>{s.ph=k;s.n=all.push(s)}));
+let done=null;
+try{
+  done=JSON.parse(localStorage.getItem(KEY));
+  if(!done){const o=JSON.parse(localStorage.getItem('iot-roadmap'))||[];done={};[...B,...all].forEach(s=>{if(s.old!=null&&o[s.old])done[s.id]=true})}
+}catch(e){}
+done=done||{};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+B.forEach(b=>{const l=el('label'),i=el('input');i.type='checkbox';i.checked=!!done[b.id];i.onchange=()=>set(b.id,i.checked);l.append(i,el('span','',b.t));$('.buy').append(l)});
+P.forEach((p,k)=>{
+  p.link=el('div','link');
+  const s=el('section','board phase');s.id='phase'+(k+1);
+  const h=el('div','head'),f=el('p','foot soft');
+  h.append(el('h2','',`المرحلة ${k+1}: ${p.t}`));p.cnt=el('span','n soft');h.append(p.cnt);
+  p.grid=el('div','grid');
+  p.svg=document.createElementNS('http://www.w3.org/2000/svg','svg');p.svg.setAttribute('aria-hidden','true');p.grid.append(p.svg);
+  p.s.forEach(x=>{x.el=el('button');x.el.type='button';x.pad=el('span','pad');x.name=el('span','name');x.el.append(x.pad,x.name);x.el.onclick=()=>open(x);p.grid.append(x.el)});
+  f.innerHTML='للقراءة: '+p.src+(k==2?'<br><strong>من هنا تقدر تبدأ تقدّم على شغل IoT من ناحية الويب.</strong>':'');
+  s.append(h,p.grid,f);$('#map').append(p.link,s);
+  const a=el('a');a.href='#phase'+(k+1);a.title=p.t;const i=el('i');p.fill=el('b');i.append(p.fill);a.append(i,'مرحلة '+(k+1));$('.jump').append(a);
+});
+function set(id,v){v?done[id]=true:delete done[id];try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}paint()}
+const cur=()=>all.find(s=>!done[s.id]);
+function paint(){
+  const c=cur();
+  all.forEach(s=>{
+    const d=!!done[s.id],n=s===c;
+    s.el.className='st'+(d?' done':'')+(n?' now':'')+(s.p?' proj':'');
+    s.pad.textContent=d?'✓':s.n;
+    s.name.replaceChildren();
+    if(n)s.name.append(el('span','here','إنت هنا'),el('br'));
+    s.name.append(s.t);if(s.p)s.name.append(el('span','tag','مشروع'));
+    s.el.setAttribute('aria-label',`خطوة ${s.n}: ${s.t}${s.p?'، مشروع':''}${d?'، خلصت':n?'، عليها الدور':''}`);
+  });
+  P.forEach((p,k)=>{const d=p.s.filter(s=>done[s.id]).length;p.cnt.textContent=`${p.tm} · ${d} من ${p.s.length}`;p.fill.style.width=100*d/p.s.length+'%';
+    p.link.classList.toggle('on',k==0?d>0:P[k-1].s.every(s=>done[s.id]))});
+  const d=all.filter(s=>done[s.id]).length;
+  $('#count').textContent=`خلّصت ${d} من ${all.length} خطوة`;
+  $('#bn').textContent=`${B.filter(b=>done[b.id]).length} من ${B.length}`;
+  $('#go').textContent=c?`عليك الدور: ${c.n}. ${c.t}`:'وصلت! خلّصت الرود ماب كلها';
+  draw();
+}
+function draw(){
+  const w=$('#map').clientWidth,cols=w<590?1:w<800?3:w<980?4:5;
+  P.forEach(p=>{
+    p.grid.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+    p.s.forEach((s,i)=>{const r=Math.floor(i/cols),c=i%cols;s.el.style.gridRow=r+1;s.el.style.gridColumn=(r%2?cols-c:c+1)});
+    const g=p.grid.getBoundingClientRect();
+    const pt=p.s.map(s=>{const b=s.pad.getBoundingClientRect();return[b.left+b.width/2-g.left,b.top+b.height/2-g.top]});
+    const cw=(g.width-40)/cols;p.svg.replaceChildren();
+    const segs=[];
+    for(let i=1;i<pt.length;i++){
+      const[a,b]=pt[i-1],[x,y]=pt[i];let d;
+      if(cols>1&&i%cols==0){const s=Math.floor((i-1)/cols)%2?1:-1,e=a+s*(cw/2+4),q=s*16;d=`M${a} ${b}H${e-q}L${e} ${b+16}V${y-16}L${e-q} ${y}H${x}`}
+      else d=`M${a} ${b}L${x} ${y}`;
+      segs.push([d,!!done[p.s[i-1].id]]);
+    }
+    segs.sort((m,n)=>m[1]-n[1]).forEach(([d,on])=>{const q=document.createElementNS('http://www.w3.org/2000/svg','path');q.setAttribute('d',d);if(on)q.setAttribute('class','on');p.svg.append(q)});
+  });
+}
+let op;
+function open(s){
+  op=s;const d=!!done[s.id];
+  $('#dp').textContent=`المرحلة ${s.ph+1}: ${P[s.ph].t}${s.p?' · مشروع':''}`;
+  $('#dt').textContent=`${s.n}. ${s.t}`;$('#dd').textContent=s.d+'.';
+  $('#dh').replaceChildren();if(s.hv)$('#dh').append(el('p','hv','الخطوة دي فيها 220 فولت: اتفرج وافهم، والتوصيل مع مهندس أو فني كهربا بس.'));
+  $('#dv').replaceChildren(...(s.v.length?s.v.map(([a,l,u])=>{const e=el('a','vid');e.href=u;e.target='_blank';e.rel='noopener';e.append(el('span','','▶ '+a),el('span','',l));return e}):[el('p','soft','مفيش فيديو جديد: ده تجميع للخطوات 6 لـ 10.')]));
+  $('#tick').textContent=d?'رجّعها مش خالصة':'خلّصتها';$('#tick').className=d?'un':'';
+  $('#nx').hidden=s.n==all.length;
+  if(!$('#dlg').open)$('#dlg').showModal();
+  $('#dlg').scrollTop=0;
+}
+$('#tick').onclick=()=>{set(op.id,!done[op.id]);open(op)};
+$('#nx').onclick=()=>open(all[op.n]);
+$('#close').onclick=()=>$('#dlg').close();
+$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
+$('#dlg').addEventListener('close',()=>op&&op.el.scrollIntoView({block:'center'}));
+$('#go').onclick=()=>open(cur()||all[all.length-1]);
+paint();
+new ResizeObserver(draw).observe($('#map'));
+if(document.fonts)document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

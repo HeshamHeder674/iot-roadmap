@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/iot-roadmap.html"
+    }
+  ]
+}
